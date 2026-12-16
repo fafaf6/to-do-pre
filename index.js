@@ -6,7 +6,7 @@ const items = [
 	"Прогуляться по улице в солнечный день",
 	"Помыть посуду",
 ];
-
+const errorElement = document.querySelector(".to-do__error");
 const listElement = document.querySelector(".to-do__list");
 const formElement = document.querySelector(".to-do__form");
 const inputElement = document.querySelector(".to-do__input");
@@ -79,9 +79,23 @@ tasks.forEach((task) => {
 formElement.addEventListener("submit", (evt) => {
 	evt.preventDefault();
 
-	const newItem = createItem(inputElement.value);
+	const taskText = inputElement.value.trim();
+
+	if (taskText === "") {
+		errorElement.textContent = "Нельзя добавить пустую задачу или задачу из одних пробелов";
+		formElement.reset();
+		return;
+	}
+
+	errorElement.textContent = "";
+
+	const newItem = createItem(taskText);
 	listElement.prepend(newItem);
 	saveTasks(getTasksFromDOM());
 
 	formElement.reset();
+});
+
+inputElement.addEventListener("input", () => {
+	errorElement.textContent = "";
 });
